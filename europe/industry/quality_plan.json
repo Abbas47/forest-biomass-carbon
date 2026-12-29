@@ -1,0 +1,19 @@
+{
+  "seed": 347,
+  "train_weight_candidates": {
+    "reference_duplicate_weight": "Inverse multiplicity of coordinate rounded to 4 decimals + unchanged target rounded 0.001 Mg/ha + GEDI acquisition date, within training fold only. Missing dates keep distinct source IDs.",
+    "quality_weight": "clip(exp(-max(lag,0)/180)/(1+(agbd_se/30)^2),0.25,1); unmatched gets 1; normalise weights to mean 1 within each training country."
+  },
+  "label_policy": "Preserve original AGB, including high values. No GEDI height, SE, dates or quality metadata in predictor features.",
+  "validation": "Same unchanged four spatial development folds. Assessment not used; any future assessment is retrospective.",
+  "metadata_status": {
+    "matched": {
+      "Austria": 14083,
+      "Greece": 19297
+    },
+    "unmatched": {
+      "Austria": 0,
+      "Greece": 3262
+    }
+  }
+}

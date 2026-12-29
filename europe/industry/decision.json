@@ -1,0 +1,17 @@
+{
+  "point_model_action": "retain v0.2 hybrid; do not replace with an indistinguishable correction variant",
+  "new_assessment_performed": false,
+  "new_development_training_runs": 16,
+  "development_rows": 25588,
+  "folds": 4,
+  "correction_candidates": 4,
+  "blending": "fixed 0.5 existing OOF CNN + 0.5 candidate CatBoost",
+  "metadata_matched": 33380,
+  "metadata_total": 36642,
+  "metadata_flag_unknown_255": 202,
+  "precision_demo_sample_total": 120,
+  "precision_demo_rmse_direct": 7.3169355808829515,
+  "precision_demo_rmse_assisted": 5.757387487406104,
+  "precision_demo_coverage95": 0.945,
+  "next_data": "Contemporaneous exact-position independent field plots and ALS; probability sampling frame."
+}

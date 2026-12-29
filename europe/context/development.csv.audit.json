@@ -1,0 +1,54 @@
+{
+  "train": {
+    "available_fields": [
+      "ALOS_bands",
+      "DEM",
+      "GEDI",
+      "GEDI/agbd",
+      "GEDI/lat_decimal",
+      "GEDI/lat_offset",
+      "GEDI/lon_decimal",
+      "GEDI/lon_offset",
+      "GEDI/pft_class",
+      "GEDI/region_cla",
+      "GEDI/rh98",
+      "LC",
+      "S2_bands",
+      "Sentinel_metadata",
+      "Sentinel_metadata/S2_boa_offset",
+      "Sentinel_metadata/S2_date",
+      "region"
+    ],
+    "source_sha256": "5dae9e2c4a25f1ed4b6a1a246d47dfe04612902b7246e7075394d0e049ceffc0"
+  },
+  "val": {
+    "available_fields": [
+      "ALOS_bands",
+      "DEM",
+      "GEDI",
+      "GEDI/agbd",
+      "GEDI/lat_decimal",
+      "GEDI/lat_offset",
+      "GEDI/lon_decimal",
+      "GEDI/lon_offset",
+      "GEDI/pft_class",
+      "GEDI/region_cla",
+      "GEDI/rh98",
+      "LC",
+      "S2_bands",
+      "Sentinel_metadata",
+      "Sentinel_metadata/S2_boa_offset",
+      "Sentinel_metadata/S2_date"
+    ],
+    "source_sha256": "9093820374d516b27671bd56489b49ed98d2cd8481f819f151ca6f47744cce65"
+  },
+  "development_rows": 28409,
+  "excluded_subsets": [
+    "calibrate",
+    "test"
+  ],
+  "source_revision": "45e8b8738bd7f4b6275e49d074af18c7c1df5607",
+  "base_sha256": "a9f2de3c323ad137de522c4af652083b2bdacf6c1205224cd5e2f935cc016302",
+  "features_sha256": "039b52db4804fad1e6e166e702d0c09fec11a2b73918ff0caa1a45a1fec93e37",
+  "caution": "Finite-value filters are not cloud masks; no new cloud/quality flags or field references were obtained. Context is not an increase in target resolution. Forest classes come from independent source land cover, not GEDI height."
+}

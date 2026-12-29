@@ -1,0 +1,424 @@
+{
+  "selected_model": "boosting_fusion",
+  "selection_rule": "lowest tuning-set RMSE among four trained models; no test-set selection or refitting",
+  "calibration_radius_mg_ha": 121.59721133522324,
+  "nominal_coverage": 0.9,
+  "coverage_note": "Empirical prediction-interval coverage against noisy GEDI estimates. Exchangeability is not assured under spatial or regional shift; no nominal coverage guarantee is claimed.",
+  "calibration_rows": 5769,
+  "train_rows": 22093,
+  "tuning_rows": 6740,
+  "features_sha256": "e7907899262869fdff0a773db93be1e51895c2b6d1f5080af7268256064162ec",
+  "seed": 47,
+  "protocol": "Secondary pilot using only the published AGBD-Lite validation file with new spatial partitions; not the official AGBD benchmark protocol.",
+  "bootstrap": {
+    "test_spatial": {
+      "blocks": 157,
+      "repetitions": 500,
+      "rmse_95_interval_mg_ha": [
+        70.56889269539883,
+        86.09045075048296
+      ],
+      "baseline_minus_selected_rmse_95_interval_mg_ha": [
+        21.274648005592258,
+        34.61719585973523
+      ]
+    },
+    "test_external": {
+      "blocks": 45,
+      "repetitions": 500,
+      "rmse_95_interval_mg_ha": [
+        109.6291439892973,
+        126.50582580675594
+      ],
+      "baseline_minus_selected_rmse_95_interval_mg_ha": [
+        31.39395566039102,
+        44.04982770987427
+      ]
+    }
+  },
+  "radar_ablation_bootstrap": {
+    "test_external": {
+      "blocks": 45,
+      "repetitions": 500,
+      "rmse_95_interval_mg_ha": [
+        109.6291439892973,
+        126.50582580675594
+      ],
+      "optical_minus_fusion_rmse_95_interval_mg_ha": [
+        0.4876553729461403,
+        2.335723448232732
+      ]
+    },
+    "test_spatial": {
+      "blocks": 157,
+      "repetitions": 500,
+      "rmse_95_interval_mg_ha": [
+        70.56889269539883,
+        86.09045075048296
+      ],
+      "optical_minus_fusion_rmse_95_interval_mg_ha": [
+        0.8207455858027497,
+        2.2279664816255
+      ]
+    }
+  },
+  "interval_metrics": [
+    {
+      "split": "test_spatial",
+      "n": 9218,
+      "coverage": 0.8796919071382079,
+      "mean_width_mg_ha": 193.24536496549626
+    },
+    {
+      "split": "test_external",
+      "n": 2049,
+      "coverage": 0.7325524646168863,
+      "mean_width_mg_ha": 228.24577517161484
+    }
+  ],
+  "spatial_separation": [
+    {
+      "split_a": "calibrate",
+      "split_b": "test_external",
+      "minimum_distance_m": 2031362.7189514607
+    },
+    {
+      "split_a": "calibrate",
+      "split_b": "test_spatial",
+      "minimum_distance_m": 2079.5678838150375
+    },
+    {
+      "split_a": "calibrate",
+      "split_b": "train",
+      "minimum_distance_m": 2076.59539109871
+    },
+    {
+      "split_a": "calibrate",
+      "split_b": "tune",
+      "minimum_distance_m": 2185.8150165200036
+    },
+    {
+      "split_a": "test_external",
+      "split_b": "test_spatial",
+      "minimum_distance_m": 2020874.0676407819
+    },
+    {
+      "split_a": "test_external",
+      "split_b": "train",
+      "minimum_distance_m": 2014441.5218045635
+    },
+    {
+      "split_a": "test_external",
+      "split_b": "tune",
+      "minimum_distance_m": 2057920.6462843255
+    },
+    {
+      "split_a": "test_spatial",
+      "split_b": "train",
+      "minimum_distance_m": 2078.3767464065277
+    },
+    {
+      "split_a": "test_spatial",
+      "split_b": "tune",
+      "minimum_distance_m": 2103.0719549762225
+    },
+    {
+      "split_a": "train",
+      "split_b": "tune",
+      "minimum_distance_m": 2113.9547063835275
+    }
+  ],
+  "split_block_counts": {
+    "calibrate": 111,
+    "test_external": 45,
+    "test_spatial": 157,
+    "train": 354,
+    "tune": 104
+  },
+  "versions": {
+    "numpy": "2.6.0",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.2",
+    "threadpoolctl": "3.8.0"
+  },
+  "python": "3.12.3",
+  "model_parameters": {
+    "mean_baseline": {
+      "constant": null,
+      "quantile": null,
+      "strategy": "mean"
+    },
+    "ridge_fusion": {
+      "alpha": 10.0,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    },
+    "random_forest_fusion": {
+      "bootstrap": true,
+      "categorical_features": null,
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": null,
+      "max_features": 0.8,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 5,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 250,
+      "n_jobs": 4,
+      "oob_score": false,
+      "random_state": 47,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "boosting_fusion": {
+      "categorical_features": "from_dtype",
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 10.0,
+      "learning_rate": 0.06,
+      "loss": "squared_error",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 250,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 30,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "quantile": null,
+      "random_state": 47,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "boosting_optical_terrain": {
+      "categorical_features": "from_dtype",
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 10.0,
+      "learning_rate": 0.06,
+      "loss": "squared_error",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 250,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 30,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "quantile": null,
+      "random_state": 47,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "model_features": {
+    "mean_baseline": [
+      "s2_B01_mean",
+      "s2_B02_mean",
+      "s2_B03_mean",
+      "s2_B04_mean",
+      "s2_B05_mean",
+      "s2_B06_mean",
+      "s2_B07_mean",
+      "s2_B08_mean",
+      "s2_B8A_mean",
+      "s2_B09_mean",
+      "s2_B11_mean",
+      "s2_B12_mean",
+      "s2_B01_std",
+      "s2_B02_std",
+      "s2_B03_std",
+      "s2_B04_std",
+      "s2_B05_std",
+      "s2_B06_std",
+      "s2_B07_std",
+      "s2_B08_std",
+      "s2_B8A_std",
+      "s2_B09_std",
+      "s2_B11_std",
+      "s2_B12_std",
+      "ndvi",
+      "ndmi",
+      "nbr",
+      "ndre",
+      "elevation_m",
+      "slope_deg",
+      "alos_hh_mean_db",
+      "alos_hv_mean_db",
+      "alos_hh_std_db",
+      "alos_hv_std_db",
+      "alos_hh_minus_hv_db"
+    ],
+    "ridge_fusion": [
+      "s2_B01_mean",
+      "s2_B02_mean",
+      "s2_B03_mean",
+      "s2_B04_mean",
+      "s2_B05_mean",
+      "s2_B06_mean",
+      "s2_B07_mean",
+      "s2_B08_mean",
+      "s2_B8A_mean",
+      "s2_B09_mean",
+      "s2_B11_mean",
+      "s2_B12_mean",
+      "s2_B01_std",
+      "s2_B02_std",
+      "s2_B03_std",
+      "s2_B04_std",
+      "s2_B05_std",
+      "s2_B06_std",
+      "s2_B07_std",
+      "s2_B08_std",
+      "s2_B8A_std",
+      "s2_B09_std",
+      "s2_B11_std",
+      "s2_B12_std",
+      "ndvi",
+      "ndmi",
+      "nbr",
+      "ndre",
+      "elevation_m",
+      "slope_deg",
+      "alos_hh_mean_db",
+      "alos_hv_mean_db",
+      "alos_hh_std_db",
+      "alos_hv_std_db",
+      "alos_hh_minus_hv_db"
+    ],
+    "random_forest_fusion": [
+      "s2_B01_mean",
+      "s2_B02_mean",
+      "s2_B03_mean",
+      "s2_B04_mean",
+      "s2_B05_mean",
+      "s2_B06_mean",
+      "s2_B07_mean",
+      "s2_B08_mean",
+      "s2_B8A_mean",
+      "s2_B09_mean",
+      "s2_B11_mean",
+      "s2_B12_mean",
+      "s2_B01_std",
+      "s2_B02_std",
+      "s2_B03_std",
+      "s2_B04_std",
+      "s2_B05_std",
+      "s2_B06_std",
+      "s2_B07_std",
+      "s2_B08_std",
+      "s2_B8A_std",
+      "s2_B09_std",
+      "s2_B11_std",
+      "s2_B12_std",
+      "ndvi",
+      "ndmi",
+      "nbr",
+      "ndre",
+      "elevation_m",
+      "slope_deg",
+      "alos_hh_mean_db",
+      "alos_hv_mean_db",
+      "alos_hh_std_db",
+      "alos_hv_std_db",
+      "alos_hh_minus_hv_db"
+    ],
+    "boosting_fusion": [
+      "s2_B01_mean",
+      "s2_B02_mean",
+      "s2_B03_mean",
+      "s2_B04_mean",
+      "s2_B05_mean",
+      "s2_B06_mean",
+      "s2_B07_mean",
+      "s2_B08_mean",
+      "s2_B8A_mean",
+      "s2_B09_mean",
+      "s2_B11_mean",
+      "s2_B12_mean",
+      "s2_B01_std",
+      "s2_B02_std",
+      "s2_B03_std",
+      "s2_B04_std",
+      "s2_B05_std",
+      "s2_B06_std",
+      "s2_B07_std",
+      "s2_B08_std",
+      "s2_B8A_std",
+      "s2_B09_std",
+      "s2_B11_std",
+      "s2_B12_std",
+      "ndvi",
+      "ndmi",
+      "nbr",
+      "ndre",
+      "elevation_m",
+      "slope_deg",
+      "alos_hh_mean_db",
+      "alos_hv_mean_db",
+      "alos_hh_std_db",
+      "alos_hv_std_db",
+      "alos_hh_minus_hv_db"
+    ],
+    "boosting_optical_terrain": [
+      "s2_B01_mean",
+      "s2_B02_mean",
+      "s2_B03_mean",
+      "s2_B04_mean",
+      "s2_B05_mean",
+      "s2_B06_mean",
+      "s2_B07_mean",
+      "s2_B08_mean",
+      "s2_B8A_mean",
+      "s2_B09_mean",
+      "s2_B11_mean",
+      "s2_B12_mean",
+      "s2_B01_std",
+      "s2_B02_std",
+      "s2_B03_std",
+      "s2_B04_std",
+      "s2_B05_std",
+      "s2_B06_std",
+      "s2_B07_std",
+      "s2_B08_std",
+      "s2_B8A_std",
+      "s2_B09_std",
+      "s2_B11_std",
+      "s2_B12_std",
+      "ndvi",
+      "ndmi",
+      "nbr",
+      "ndre",
+      "elevation_m",
+      "slope_deg"
+    ]
+  },
+  "carbon_assumption": {
+    "fraction": 0.47,
+    "unit": "Mg C/ha",
+    "scenario_fractions": [
+      0.44,
+      0.47,
+      0.5
+    ],
+    "scope": "aboveground stock density only; not an inventory, change estimate or offset credits"
+  }
+}

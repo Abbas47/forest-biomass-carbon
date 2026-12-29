@@ -1,0 +1,9 @@
+{
+  "selected_model.cbm": "c38977d03407eef53a8b90225c69ef7566c5886b2b43b5e03df23c39150b76e3",
+  "quantile_0.05.cbm": "4fb4d5e5487ca6c5e32c6abfa73a601b4d1ba31b8a16d3e37384722c36f842e4",
+  "quantile_0.95.cbm": "afceae5712874a75939c9801abcdee3cc024903262bb56e42b186405da017e43",
+  "models/cnn_ordinary.pt": "7003b02cfff9771aa3a6226e4fd43cc597e9d0d9ed96f8480a495771553da5b2",
+  "models/cnn_balanced.pt": "0e52d35a8100e1533d2a97b63bdde8f6637e50ed2c477718a9624abcac287e99",
+  "models/cnn_preprocessing.joblib": "1c82b82977d2e1d1545e934e60b66cf42c03972f3a1b8893798fbcd77975d5ef",
+  "model_bundle.json": "aa0956bd9de79d16b04c02c50f9311e9c07132180f3a2f567ae3b3b2757ee570"
+}

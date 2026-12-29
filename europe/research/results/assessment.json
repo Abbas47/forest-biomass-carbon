@@ -1,0 +1,243 @@
+{
+  "baseline_prior_symmetric_interval": {
+    "coverage": 0.9323454390866027,
+    "mean_width_mg_ha": 214.34369625343615
+  },
+  "selected_model": "blend:catboost_geo_season:patch_cnn:0.5",
+  "scores": [
+    {
+      "region": "all",
+      "model": "blend:catboost_geo_season:patch_cnn:0.5",
+      "n": 8233,
+      "rmse_mg_ha": 60.72403754509699,
+      "mae_mg_ha": 41.91693671909513,
+      "r2": 0.5173251667411952,
+      "bias_mg_ha": -1.4574887700004637
+    },
+    {
+      "region": "all",
+      "model": "centre_extra_trees",
+      "n": 8233,
+      "rmse_mg_ha": 66.57448839232262,
+      "mae_mg_ha": 48.14748110880908,
+      "r2": 0.41983830618652873,
+      "bias_mg_ha": 5.953313900186838
+    },
+    {
+      "region": "all",
+      "model": "context_boosting",
+      "n": 8233,
+      "rmse_mg_ha": 63.846344844294585,
+      "mae_mg_ha": 45.001907160678314,
+      "r2": 0.4664127378034755,
+      "bias_mg_ha": 2.472651618899695
+    },
+    {
+      "region": "all",
+      "model": "geography_only",
+      "n": 8233,
+      "rmse_mg_ha": 77.1094280479278,
+      "mae_mg_ha": 56.902649743885576,
+      "r2": 0.2216976556704966,
+      "bias_mg_ha": -5.554170947594183
+    },
+    {
+      "region": "all",
+      "model": "prior_extra_trees400",
+      "n": 8233,
+      "rmse_mg_ha": 66.54976126677883,
+      "mae_mg_ha": 48.11684715334423,
+      "r2": 0.4202691939706077,
+      "bias_mg_ha": 6.0116988011699135
+    },
+    {
+      "region": "Austria",
+      "model": "blend:catboost_geo_season:patch_cnn:0.5",
+      "n": 2150,
+      "rmse_mg_ha": 83.00418687391405,
+      "mae_mg_ha": 63.68688432872986,
+      "r2": 0.3920773247778072,
+      "bias_mg_ha": 1.2136183911869833
+    },
+    {
+      "region": "Austria",
+      "model": "centre_extra_trees",
+      "n": 2150,
+      "rmse_mg_ha": 88.16068083428435,
+      "mae_mg_ha": 67.81213732988142,
+      "r2": 0.31419884131571796,
+      "bias_mg_ha": -6.304787221938253
+    },
+    {
+      "region": "Austria",
+      "model": "context_boosting",
+      "n": 2150,
+      "rmse_mg_ha": 85.65118673259325,
+      "mae_mg_ha": 65.6289142355742,
+      "r2": 0.35268583148486665,
+      "bias_mg_ha": -4.849936468703721
+    },
+    {
+      "region": "Austria",
+      "model": "geography_only",
+      "n": 2150,
+      "rmse_mg_ha": 104.90459741248719,
+      "mae_mg_ha": 87.29233621504318,
+      "r2": 0.028959404336838857,
+      "bias_mg_ha": 1.1031567710231107
+    },
+    {
+      "region": "Austria",
+      "model": "prior_extra_trees400",
+      "n": 2150,
+      "rmse_mg_ha": 88.19995417801626,
+      "mae_mg_ha": 67.86032609176134,
+      "r2": 0.31358769123106767,
+      "bias_mg_ha": -6.374817790180677
+    },
+    {
+      "region": "Greece",
+      "model": "blend:catboost_geo_season:patch_cnn:0.5",
+      "n": 6083,
+      "rmse_mg_ha": 50.55274253541574,
+      "mae_mg_ha": 34.22247882649039,
+      "r2": 0.4166807224790373,
+      "bias_mg_ha": -2.401575634467505
+    },
+    {
+      "region": "Greece",
+      "model": "centre_extra_trees",
+      "n": 6083,
+      "rmse_mg_ha": 57.02288024376665,
+      "mae_mg_ha": 41.19712587696533,
+      "r2": 0.2578098504212121,
+      "bias_mg_ha": 10.28586649143605
+    },
+    {
+      "region": "Greece",
+      "model": "context_boosting",
+      "n": 6083,
+      "rmse_mg_ha": 54.07596054716864,
+      "mae_mg_ha": 37.71141477024166,
+      "r2": 0.3325398044896075,
+      "bias_mg_ha": 5.060776621093899
+    },
+    {
+      "region": "Greece",
+      "model": "geography_only",
+      "n": 6083,
+      "rmse_mg_ha": 64.4806285726387,
+      "mae_mg_ha": 46.16159665938962,
+      "r2": 0.05097989918662571,
+      "bias_mg_ha": -7.907163647746605
+    },
+    {
+      "region": "Greece",
+      "model": "prior_extra_trees400",
+      "n": 6083,
+      "rmse_mg_ha": 56.9623172095869,
+      "mae_mg_ha": 41.13863250307351,
+      "r2": 0.25938554836094396,
+      "bias_mg_ha": 10.389639072648421
+    }
+  ],
+  "symmetric_interval": {
+    "coverage": 0.9376897850115389,
+    "mean_width_mg_ha": 199.6393905288575
+  },
+  "adaptive_interval": {
+    "coverage": 0.9040446981659177,
+    "mean_width_mg_ha": 168.47796710491116
+  },
+  "adaptive_by_country": {
+    "Austria": {
+      "coverage": 0.8948837209302326,
+      "mean_width_mg_ha": 256.3490074825495
+    },
+    "Greece": {
+      "coverage": 0.9072825908268947,
+      "mean_width_mg_ha": 137.42047297176592
+    }
+  },
+  "symmetric_radius": 118.9325547448368,
+  "regional_cqr_corrections": {
+    "Austria": 10.988295665117246,
+    "Greece": 8.269906565160113
+  },
+  "bootstrap_vs_centre": {
+    "blocks": 72,
+    "repetitions": 500,
+    "rmse_95_interval_mg_ha": [
+      54.11911389150151,
+      66.48944947430739
+    ],
+    "baseline_minus_selected_rmse_95_interval_mg_ha": [
+      4.362976500397667,
+      7.408064229659113
+    ]
+  },
+  "bootstrap_vs_prior": {
+    "blocks": 72,
+    "repetitions": 500,
+    "rmse_95_interval_mg_ha": [
+      54.11911389150151,
+      66.48944947430739
+    ],
+    "baseline_minus_selected_rmse_95_interval_mg_ha": [
+      4.3491683226532665,
+      7.446506270415568
+    ]
+  },
+  "bootstrap_vs_context": {
+    "blocks": 72,
+    "repetitions": 500,
+    "rmse_95_interval_mg_ha": [
+      54.11911389150151,
+      66.48944947430739
+    ],
+    "baseline_minus_selected_rmse_95_interval_mg_ha": [
+      2.1963142508157385,
+      4.344595290345982
+    ]
+  },
+  "assessment_disclosure": "Previously used for uncertainty calibration in the earlier European experiment; never part of current development or interval calibration. Not pristine external validation. This is a new matched reserved spatial point assessment.",
+  "frozen_selection_sha256": "69aeda8a4c6bed07d0092d3c15b9bf43af2bbad4408c35a6695ebbe898afd977",
+  "plan_sha256": "21e8b7367f68ad4ad571ae4b1dd071ae686e371042e1f486661236519f685b70",
+  "assessment_extra": {
+    "cnn": {
+      "seed": 347,
+      "inner_training_rows": 23563,
+      "inner_stopping_rows": 2025,
+      "best_epoch": 20,
+      "epochs_run": 24,
+      "inner_scores": [
+        66.11404600319925,
+        66.14561447235101,
+        64.8062988514444,
+        64.32289021562322,
+        65.02304496146147,
+        64.25096211140047,
+        64.22372686896264,
+        64.25247163597082,
+        64.08558539776945,
+        64.05411797385783,
+        63.94176919300314,
+        63.58284532482517,
+        63.44638153341791,
+        64.73903653300616,
+        63.90570799962941,
+        64.92512168846937,
+        63.66659517078823,
+        63.830621757387235,
+        63.56675724250576,
+        63.34025936735835,
+        63.752469295174755,
+        63.495569109994534,
+        63.63029015353993,
+        63.76670108118225
+      ],
+      "normalization_rows": 23563,
+      "architecture_parameters": 13185
+    }
+  }
+}

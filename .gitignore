@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.env
+.mpl-cache/
+cache/
+run-output*/
+*.joblib
+
+!europe/research/results/models/cnn_preprocessing.joblib
+!europe/research/results/selected_model.joblib
+
+# Original imagery and generated intermediate caches
+work/
+*.h5
+*.hdf5
+*.parquet
+patches.npy

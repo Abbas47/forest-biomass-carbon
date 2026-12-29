@@ -1,0 +1,182 @@
+{
+  "source": "https://huggingface.co/datasets/prs-eth/AGBD-Lite/resolve/45e8b8738bd7f4b6275e49d074af18c7c1df5607/AGBD-Lite-val.h5",
+  "revision": "45e8b8738bd7f4b6275e49d074af18c7c1df5607",
+  "source_file": "AGBD-Lite-val.h5",
+  "source_sha256": "9093820374d516b27671bd56489b49ed98d2cd8481f819f151ca6f47744cce65",
+  "source_rows": 103550,
+  "source_forest_rows": 54084,
+  "known_region_rows": 103550,
+  "forest_valid_target_known_region_core_rows": 45870,
+  "block_deg": 0.25,
+  "edge_buffer_m": 1000.0,
+  "external_region": "Nepal",
+  "seed": 47,
+  "region_definition": "nonoverlapping study-area coordinate boxes, not administrative boundaries",
+  "region_boxes_wsen": {
+    "Austria": [
+      9,
+      45,
+      18,
+      50
+    ],
+    "California": [
+      -126,
+      31,
+      -113,
+      43
+    ],
+    "Cuba": [
+      -86,
+      18,
+      -73,
+      25
+    ],
+    "FrenchGuiana": [
+      -55,
+      1,
+      -50,
+      7
+    ],
+    "Ghana": [
+      -4,
+      4,
+      2,
+      12
+    ],
+    "Greece": [
+      19,
+      34,
+      30,
+      42
+    ],
+    "Nepal": [
+      80,
+      26,
+      89,
+      31
+    ],
+    "NewZealand": [
+      165,
+      -48,
+      180,
+      -33
+    ],
+    "Paraguay": [
+      -63,
+      -28,
+      -53,
+      -18
+    ],
+    "ShaanxiProvince": [
+      100,
+      30,
+      115,
+      41
+    ],
+    "UnitedRepublicofTanzania": [
+      29,
+      -13,
+      42,
+      1
+    ]
+  },
+  "schema_note": "The pinned validation HDF5 lacks the region field listed on its dataset card.",
+  "label": "GEDI model-derived AGBD estimates (Mg dry aboveground biomass/ha), not field truth",
+  "source_license": "CC-BY-NC-4.0",
+  "feature_names": [
+    "s2_B01_mean",
+    "s2_B02_mean",
+    "s2_B03_mean",
+    "s2_B04_mean",
+    "s2_B05_mean",
+    "s2_B06_mean",
+    "s2_B07_mean",
+    "s2_B08_mean",
+    "s2_B8A_mean",
+    "s2_B09_mean",
+    "s2_B11_mean",
+    "s2_B12_mean",
+    "s2_B01_std",
+    "s2_B02_std",
+    "s2_B03_std",
+    "s2_B04_std",
+    "s2_B05_std",
+    "s2_B06_std",
+    "s2_B07_std",
+    "s2_B08_std",
+    "s2_B8A_std",
+    "s2_B09_std",
+    "s2_B11_std",
+    "s2_B12_std",
+    "ndvi",
+    "ndmi",
+    "nbr",
+    "ndre",
+    "elevation_m",
+    "slope_deg",
+    "alos_hh_mean_db",
+    "alos_hv_mean_db",
+    "alos_hh_std_db",
+    "alos_hv_std_db",
+    "alos_hh_minus_hv_db"
+  ],
+  "retained_rows": 45869,
+  "split_counts": {
+    "train": 22093,
+    "test_spatial": 9218,
+    "tune": 6740,
+    "calibrate": 5769,
+    "test_external": 2049
+  },
+  "region_counts": {
+    "Paraguay": 10357,
+    "California": 9350,
+    "NewZealand": 8655,
+    "Greece": 4889,
+    "UnitedRepublicofTanzania": 3125,
+    "Cuba": 2780,
+    "Austria": 2245,
+    "Nepal": 2049,
+    "ShaanxiProvince": 1594,
+    "Ghana": 773,
+    "FrenchGuiana": 52
+  },
+  "features_sha256": "e7907899262869fdff0a773db93be1e51895c2b6d1f5080af7268256064162ec",
+  "missing_feature_counts": {
+    "s2_B01_mean": 0,
+    "s2_B02_mean": 0,
+    "s2_B03_mean": 0,
+    "s2_B04_mean": 0,
+    "s2_B05_mean": 0,
+    "s2_B06_mean": 0,
+    "s2_B07_mean": 0,
+    "s2_B08_mean": 0,
+    "s2_B8A_mean": 0,
+    "s2_B09_mean": 0,
+    "s2_B11_mean": 0,
+    "s2_B12_mean": 0,
+    "s2_B01_std": 0,
+    "s2_B02_std": 0,
+    "s2_B03_std": 0,
+    "s2_B04_std": 0,
+    "s2_B05_std": 0,
+    "s2_B06_std": 0,
+    "s2_B07_std": 0,
+    "s2_B08_std": 0,
+    "s2_B8A_std": 0,
+    "s2_B09_std": 0,
+    "s2_B11_std": 0,
+    "s2_B12_std": 0,
+    "ndvi": 0,
+    "ndmi": 0,
+    "nbr": 0,
+    "ndre": 0,
+    "elevation_m": 0,
+    "slope_deg": 0,
+    "alos_hh_mean_db": 0,
+    "alos_hv_mean_db": 0,
+    "alos_hh_std_db": 0,
+    "alos_hv_std_db": 0,
+    "alos_hh_minus_hv_db": 0
+  }
+}

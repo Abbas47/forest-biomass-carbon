@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, cite it and cite the AGBD dataset listed in DATA_LICENSE.md."
+title: "Forest Biomass and Carbon Stock: Spatial Transfer and Uncertainty"
+type: software
+version: 0.2.0
+authors:
+  - family-names: Najmi
+    given-names: Abbas
+license: MIT
+abstract: "A reproducible pilot comparing satellite biomass regression, geographic transfer, uncertainty calibration and conditional aboveground carbon stock density. Dataset derivatives retain CC BY-NC 4.0 terms."

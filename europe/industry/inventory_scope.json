@@ -1,0 +1,10 @@
+{
+  "scope": "Design-based demonstration over the finite collection of 8,233 existing GEDI-reference records, not a probability sample of European forest area. Equal-weight record mean, not an area total. No new field measurements.",
+  "replicates": 1000,
+  "sampling": "SRS without replacement separately in each region; fixed predictions, equal record weights; finite-population correction and Welch t intervals.",
+  "population_n": 8233,
+  "reference_mean": 102.90024125369854,
+  "uncorrected_prediction_mean": 101.44275248369806,
+  "uncorrected_map_bias": -1.4574887700004808,
+  "reference_uncertainty": "GEDI label uncertainty is not included in these sampling intervals; cannot be used as stock-certification intervals."
+}

@@ -1,0 +1,182 @@
+{
+  "original_interval": {
+    "coverage": 0.8810383227094694,
+    "mean_width_mg_ha": 211.7544371868419
+  },
+  "selected_model": "extra_trees_5",
+  "selection": "Lowest mean Austria/Greece tuning RMSE; test excluded from selection. Fixed protocol rerun for audit corrections only.",
+  "point_metrics": [
+    {
+      "region": "all",
+      "model": "original_global",
+      "n": 13021,
+      "rmse_mg_ha": 80.46135277580676,
+      "mae_mg_ha": 58.04180178573606,
+      "r2": 0.2929247617885322,
+      "bias_mg_ha": -6.995167273836928
+    },
+    {
+      "region": "all",
+      "model": "europe_model",
+      "n": 13021,
+      "rmse_mg_ha": 72.97308605423441,
+      "mae_mg_ha": 53.08505389962325,
+      "r2": 0.418410717546436,
+      "bias_mg_ha": 2.9539158517251636
+    },
+    {
+      "region": "all",
+      "model": "europe_training_mean",
+      "n": 13021,
+      "rmse_mg_ha": 95.7437501841063,
+      "mae_mg_ha": 79.07077944639974,
+      "r2": -0.0011792435809871993,
+      "bias_mg_ha": 3.28591463122056
+    },
+    {
+      "region": "Austria",
+      "model": "original_global",
+      "n": 6068,
+      "rmse_mg_ha": 100.11847021861327,
+      "mae_mg_ha": 77.13951506398685,
+      "r2": 0.033643565392769914,
+      "bias_mg_ha": -18.925638008544684
+    },
+    {
+      "region": "Austria",
+      "model": "europe_model",
+      "n": 6068,
+      "rmse_mg_ha": 89.7920884099374,
+      "mae_mg_ha": 69.57629500852583,
+      "r2": 0.2227064250704649,
+      "bias_mg_ha": -0.3056879951020516
+    },
+    {
+      "region": "Austria",
+      "model": "europe_training_mean",
+      "n": 6068,
+      "rmse_mg_ha": 110.37466637957156,
+      "mae_mg_ha": 86.86873255245324,
+      "r2": -0.17448571895022424,
+      "bias_mg_ha": -42.5427419355371
+    },
+    {
+      "region": "Greece",
+      "model": "original_global",
+      "n": 6953,
+      "rmse_mg_ha": 58.104775462325605,
+      "mae_mg_ha": 41.3749063201204,
+      "r2": 0.27577102765466066,
+      "bias_mg_ha": 3.4167551219931696
+    },
+    {
+      "region": "Greece",
+      "model": "europe_model",
+      "n": 6953,
+      "rmse_mg_ha": 54.184566539852476,
+      "mae_mg_ha": 38.692870518518575,
+      "r2": 0.37019885336279545,
+      "bias_mg_ha": 5.798626932200865
+    },
+    {
+      "region": "Greece",
+      "model": "europe_training_mean",
+      "n": 6953,
+      "rmse_mg_ha": 80.83942410987062,
+      "mae_mg_ha": 72.26537466464617,
+      "r2": -0.4018406908979413,
+      "bias_mg_ha": 43.28135372903237
+    }
+  ],
+  "symmetric_interval": {
+    "coverage": 0.8697488672144996,
+    "mean_width_mg_ha": 192.76632806741932
+  },
+  "regional_cqr_interval": {
+    "coverage": 0.8830350971507565,
+    "mean_width_mg_ha": 205.3069944976749
+  },
+  "cqr_by_region": {
+    "Austria": {
+      "coverage": 0.8935398813447594,
+      "mean_width_mg_ha": 269.7143581162298
+    },
+    "Greece": {
+      "coverage": 0.8738673953689055,
+      "mean_width_mg_ha": 149.0976053940662
+    }
+  },
+  "cqr_corrections": {
+    "Austria": 9.991192215991795,
+    "Greece": 2.2794641525468364
+  },
+  "symmetric_radius": 108.26193538469765,
+  "separation": [
+    {
+      "a": "train",
+      "b": "tune",
+      "minimum_m": 2035.2164415451325
+    },
+    {
+      "a": "train",
+      "b": "calibrate",
+      "minimum_m": 2078.0713770228303
+    },
+    {
+      "a": "train",
+      "b": "test",
+      "minimum_m": 2247.320634700679
+    },
+    {
+      "a": "tune",
+      "b": "calibrate",
+      "minimum_m": 2056.0094362529376
+    },
+    {
+      "a": "tune",
+      "b": "test",
+      "minimum_m": 3142.5204129781973
+    },
+    {
+      "a": "calibrate",
+      "b": "test",
+      "minimum_m": 3072.785839911035
+    }
+  ],
+  "counts": {
+    "calibrate": {
+      "Austria": 2150,
+      "Greece": 6083
+    },
+    "test": {
+      "Austria": 6068,
+      "Greece": 6953
+    },
+    "train": {
+      "Austria": 9364,
+      "Greece": 12430
+    },
+    "tune": {
+      "Austria": 2569,
+      "Greece": 4046
+    }
+  },
+  "bootstrap": {
+    "blocks": 155,
+    "repetitions": 500,
+    "rmse_95_interval_mg_ha": [
+      67.33162672035553,
+      78.52736099275565
+    ],
+    "baseline_minus_selected_rmse_95_interval_mg_ha": [
+      6.009105818748595,
+      8.90301677707719
+    ]
+  },
+  "feature_sha256": "a9f2de3c323ad137de522c4af652083b2bdacf6c1205224cd5e2f935cc016302",
+  "protocol": "Published train/val European development, fresh published test with additional spatial exclusions. Global comparator training and calibration also exclude test cells and 2 km neighborhoods. Cross-file coordinate overlap was found and corrected. Fixed candidates and Europe predictions unchanged during this audit correction.",
+  "limits": "Austria/Greece study boxes only; noisy GEDI reference, missing per-shot errors; spatial dependence; no field validation or credits.",
+  "original_training_test_minimum_m": 7591.622679363191,
+  "original_retained_training_rows": 21803,
+  "original_retained_calibration_rows": 5662
+}

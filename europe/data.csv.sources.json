@@ -1,0 +1,58 @@
+{
+  "revision": "45e8b8738bd7f4b6275e49d074af18c7c1df5607",
+  "sources": {
+    "train": [
+      "5dae9e2c4a25f1ed4b6a1a246d47dfe04612902b7246e7075394d0e049ceffc0",
+      5438162186
+    ],
+    "val": [
+      "9093820374d516b27671bd56489b49ed98d2cd8481f819f151ca6f47744cce65",
+      1518491977
+    ],
+    "test": [
+      "650968472e36537dec2f26b233d8914e83de2c2e7e50d56360adff08f0bc45a8",
+      1658519554
+    ]
+  },
+  "features": [
+    "s2_B01_mean",
+    "s2_B02_mean",
+    "s2_B03_mean",
+    "s2_B04_mean",
+    "s2_B05_mean",
+    "s2_B06_mean",
+    "s2_B07_mean",
+    "s2_B08_mean",
+    "s2_B8A_mean",
+    "s2_B09_mean",
+    "s2_B11_mean",
+    "s2_B12_mean",
+    "s2_B01_std",
+    "s2_B02_std",
+    "s2_B03_std",
+    "s2_B04_std",
+    "s2_B05_std",
+    "s2_B06_std",
+    "s2_B07_std",
+    "s2_B08_std",
+    "s2_B8A_std",
+    "s2_B09_std",
+    "s2_B11_std",
+    "s2_B12_std",
+    "ndvi",
+    "ndmi",
+    "nbr",
+    "ndre",
+    "elevation_m",
+    "slope_deg",
+    "alos_hh_mean_db",
+    "alos_hv_mean_db",
+    "alos_hh_std_db",
+    "alos_hv_std_db",
+    "alos_hh_minus_hv_db"
+  ],
+  "split_seed": 147,
+  "block_degrees": 0.25,
+  "edge_buffer_m": 1000,
+  "test_distance_exclusion_m": 2000
+}

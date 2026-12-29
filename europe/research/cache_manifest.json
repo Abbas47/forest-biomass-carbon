@@ -1,0 +1,76 @@
+{
+  "source_revision": "45e8b8738bd7f4b6275e49d074af18c7c1df5607",
+  "source_files": {
+    "train": {
+      "fields": [
+        "ALOS_bands",
+        "DEM",
+        "GEDI",
+        "GEDI/agbd",
+        "GEDI/lat_decimal",
+        "GEDI/lat_offset",
+        "GEDI/lon_decimal",
+        "GEDI/lon_offset",
+        "GEDI/pft_class",
+        "GEDI/region_cla",
+        "GEDI/rh98",
+        "LC",
+        "S2_bands",
+        "Sentinel_metadata",
+        "Sentinel_metadata/S2_boa_offset",
+        "Sentinel_metadata/S2_date",
+        "region"
+      ],
+      "sha256": "5dae9e2c4a25f1ed4b6a1a246d47dfe04612902b7246e7075394d0e049ceffc0"
+    },
+    "val": {
+      "fields": [
+        "ALOS_bands",
+        "DEM",
+        "GEDI",
+        "GEDI/agbd",
+        "GEDI/lat_decimal",
+        "GEDI/lat_offset",
+        "GEDI/lon_decimal",
+        "GEDI/lon_offset",
+        "GEDI/pft_class",
+        "GEDI/region_cla",
+        "GEDI/rh98",
+        "LC",
+        "S2_bands",
+        "Sentinel_metadata",
+        "Sentinel_metadata/S2_boa_offset",
+        "Sentinel_metadata/S2_date"
+      ],
+      "sha256": "9093820374d516b27671bd56489b49ed98d2cd8481f819f151ca6f47744cce65"
+    }
+  },
+  "channels": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B8A",
+    "B09",
+    "B11",
+    "B12",
+    "ALOS_HH_dB",
+    "ALOS_HV_dB",
+    "elevation_km",
+    "forest_mask"
+  ],
+  "rows": 36642,
+  "roles": {
+    "development": 28409,
+    "reserved_assessment": 8233
+  },
+  "features_sha256": "b5b5affef1f2c680e865ae701ac27eeadc571cb697d980a1ce51ce13931c9623",
+  "patches_sha256": "c07fcf41b60ce2963ffb3b64b7eed8b2193e46939843dcc10e03fdc6da90c24b",
+  "assessment_disclosure": "Reserved rows were previously used for conformal uncertainty calibration, not new point-model selection. This is not a pristine external geographic test. Old source test HDF5 was not opened.",
+  "quality_correction": "AGBD paper documents upstream GEDI sensitivity, quality and beam filtering and SCL-based patch selection. Missing Lite quality fields do not imply absent upstream filtering.",
+  "geography": "Coordinates and acquisition-season covariates are available inputs, not reference labels. Geographic extrapolation must be separately evaluated."
+}

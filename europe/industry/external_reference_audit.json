@@ -1,0 +1,36 @@
+{
+  "reference": "AGBref v2, 2020 500m table",
+  "source": "https://zenodo.org/records/20793072",
+  "license": "CC BY 4.0",
+  "download_md5": "c96bd1aba832f3ea0db3f9eb2c62751c",
+  "reference_archive_bytes": 50273714,
+  "audit": [
+    {
+      "study_box": "Austria",
+      "reference_year": 2020,
+      "reference_support_m": 500,
+      "reference_cells_in_box": 3733,
+      "strict_quality_cells_in_box": 0,
+      "nearest_centroid_m": 674.9645895061037,
+      "footprints_with_centroid_within_350m": 0,
+      "QUALITY_MIN_PLOTS": 1232,
+      "QUALITY_NOT_OUTDATED": 110,
+      "QUALITY_LARGE_SIZE": 0,
+      "QUALITY_LOCALLY_REP": 692,
+      "QUALITY_STRICT_FILTER": 0,
+      "valid_external_validation_pairs": 0
+    },
+    {
+      "study_box": "Greece",
+      "reference_year": 2020,
+      "reference_support_m": 500,
+      "reference_cells_in_box": 0,
+      "strict_quality_cells_in_box": 0,
+      "nearest_centroid_m": null,
+      "footprints_with_centroid_within_350m": 0,
+      "valid_external_validation_pairs": 0
+    }
+  ],
+  "decision": "No valid direct footprint comparison or target replacement. Study boxes are not country boundaries. Centroid proximity alone is not a footprint-polygon intersection test; coarse support and absence of strict quality cells independently prevent footprint validation.",
+  "next_step": "Validate a wall-to-wall map aggregated to the actual 500m equal-area reference grid, with contemporaneous strict quality references and known independent calibration lineage. Do not average sparse GEDI shots as if they covered a reference cell."
+}
