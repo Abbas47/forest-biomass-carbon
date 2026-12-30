@@ -1,7 +1,5 @@
 # Research decisions behind the new experiment
 
-This is Project 2 (biomass/carbon stocks). Project 1 (super-resolution) is unchanged.
-
 ## Research consulted
 
 - [Sialelli et al., AGBD, ISPRS Annals 2025](https://doi.org/10.5194/isprs-annals-X-G-2025-829-2025): motivates learning from multisource patches with geographic covariates and evaluating different input combinations. [Author repository](https://github.com/ghjuliasialelli/AGBD).

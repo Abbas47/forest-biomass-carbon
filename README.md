@@ -1,56 +1,55 @@
-# Satellite Biomass Estimation & Uncertainty
+# Forest biomass from satellite images
 
-A reproducible GeoAI study of forest aboveground biomass using Sentinel-2, ALOS PALSAR-2 and GEDI reference estimates. It combines a compact residual CNN with CatBoost, evaluates geographically separated observations, and investigates when apparently good average performance hides unreliable local predictions.
+How much wood stands in a forest, worked out from satellite images? This project estimates aboveground biomass in
+parts of Austria and Greece from Sentinel-2, ALOS PALSAR-2 radar and terrain, and checks where the estimates can and
+cannot be trusted.
 
-**Research question:** How much can satellite fusion improve biomass estimation, and when do spatial transfer, reference uncertainty and measurement scale limit its use?
+The model is a small neural network that I trained from scratch, averaged with CatBoost. On 8,233 test spots its
+error is **8.8% lower** than a tree model trained on the same data. In dense forest it is still far off.
 
-**Current result:** 8.8% lower RMSE than a matched tree baseline on 8,233 reserved spatial observations. Dense-forest errors remain large. A follow-up recovered missing reference metadata, retained four inconclusive correction experiments, and tested an inventory-style estimator for average biomass.
+![Error and uncertainty of the models](europe/research/comparison.png)
 
-![Matched spatial assessment and uncertainty](europe/research/comparison.png)
+## Results
 
-## Results at a glance
+| | Tree model | This model |
+|---|---:|---:|
+| Typical error (RMSE) | 66.55 Mg/ha | **60.72 Mg/ha** |
+| Mean absolute error | 48.12 Mg/ha | **41.92 Mg/ha** |
 
-| Evaluation | Baseline | Selected approach | Interpretation |
-|---|---:|---:|---|
-| Reserved spatial assessment RMSE | 66.55 | **60.72 Mg/ha** | 8.8% lower; same observations and training pool |
-| Reserved assessment MAE | 48.12 | **41.92 Mg/ha** | Error against GEDI reference estimates |
-| Nominal 90% adaptive intervals | — | **90.4% coverage** | Overall coverage hides dense-forest failures |
-| Four-fold development RMSE after correction tests | 67.094 | 67.068 at best | Difference is inconclusive; original hybrid retained |
-| Mean-estimation RMSE with 120 sampled records | 7.32 | **5.76 Mg/ha** | Sampling demonstration over existing records, not new field validation |
+- **The average hides the worst cases.** The 90% ranges contain the reference value 90.4% of the time overall. But of the
+  14 Greek spots above 400 Mg/ha, they contain none.
+- **Cleaning the reference data did not help.** I recovered missing quality information for 33,380 of 36,642 spots
+  and tried four corrections. The best changed the error from 67.09 to 67.07 Mg/ha, so I kept the original model.
+- **For an average over many spots, the model helps more.** With 120 sampled records, using the model lowered the error of
+  the mean from 7.32 to 5.76 Mg/ha. This was tested on the existing records, not in a new forest.
+- **It does not travel well.** An [earlier version](PILOT.md) tested in Nepal, which it had never seen, had an error of
+  118.90 Mg/ha and explained almost none of the variation (R² 0.04).
 
-**Assessment qualification:** the reserved rows were used for uncertainty calibration in an earlier experiment. They were excluded from the current model's fitting, selection and interval calibration, but are not a pristine external test. Reference values are GEDI model-derived estimates, not independent field measurements. Development, assessment and mean-estimation metrics above answer different questions and must not be compared as one accuracy progression.
+**Two things to know about these numbers.** The reference values are GEDI laser estimates, not field measurements. And I
+had used the 8,233 test spots once before, to set the uncertainty ranges of an earlier model. They played no part in
+training, choosing or calibrating this one, but they are not a completely fresh test.
 
-Read the [model and assessment report](europe/research/README.md), [industry/data-quality investigation](europe/industry/README.md) and [verification record](europe/industry/VALIDATION.md).
-
-## What this project contributes
-
-- **Geospatial engineering:** pinned source checksums, Sentinel reflectance-offset handling, radar calibration, missing-data masks, feature extraction and reproducible raster caching.
-- **Model development:** an original compact CNN implementation trained from scratch, contextual CatBoost, spatial cross-validation, controlled ablations and a development-selected ensemble. Established methods are used; no new state-of-the-art architecture is claimed.
-- **Evaluation design:** complete-cell holdouts, geographic buffers, separate model selection and interval calibration, location-only controls and paired spatial-block comparisons.
-- **Reference-data investigation:** consistent metadata recovery for 33,380/36,642 observations, explicit decoding of unknown phenology flags, acquisition-lag analysis and tested geometry/weighting variants.
-- **Uncertainty and inventory inference:** adaptive conformal intervals, conditional coverage audits, and a stratified difference estimator with finite-population sampling uncertainty.
-- **Reproducible software:** saved trained components, eight-example inference replay, reported environments, numerical provenance and 47 local passing tests. GitHub Actions is configured; no hosted CI result is claimed before publication.
-
-The satellite observations, GEDI reference models and AGBD dataset are third-party work. Attribution and licensing are below.
-
-## Method
+## How it works
 
 ```mermaid
 flowchart LR
-    A[Sentinel-2 + radar + terrain] --> B[Verified preparation and spatial splits]
-    B --> C[Patch CNN and contextual CatBoost]
-    C --> D[Spatial evaluation and interval calibration]
-    D --> E[Biomass estimates and failure analysis]
-    E --> F[Sampling-based mean estimation demonstration]
+    A[Sentinel-2, radar, terrain] --> B[Split into separate areas]
+    B --> C[Small CNN + CatBoost]
+    C --> D[Test and set ranges]
+    D --> E[Biomass and its uncertainty]
 ```
 
-The European experiment contains 25,588 development, 2,821 interval-calibration and 8,233 reserved assessment observations from Austria/Greece study boxes. The minimum role separation exceeds 2 km. CNN training uses an inner spatial stopping split; outer development folds score candidate models. The selected predictor blends CNN and geographic/season-aware CatBoost predictions equally. Geographic inputs support regional interpolation; they do not establish transfer across Europe.
+1. **Split by area.** 25,588 spots for training and choosing the model, 2,821 for the uncertainty ranges and 8,233 for
+   the test. Spots in different groups are more than 2 km apart.
+2. **Train two models.** The network sees image patches. CatBoost sees summary values, location and season. Their
+   average did best in four rounds of testing on held-out areas.
+3. **Set the ranges** on spots that neither model was trained on.
 
-The [earlier global pilot](PILOT.md) also documents weak transfer to the unseen Nepal study area. Its source files, partitions and scores differ from the European experiment.
+The model uses location, so it fills gaps between known areas. That says nothing about the rest of Europe.
 
-## Run the saved-model example
+## Run the example
 
-Python 3.11+; CPU execution was tested. From the repository root:
+Python 3.11 or newer; a CPU is enough.
 
 ```bash
 python -m venv .venv
@@ -65,49 +64,33 @@ python -m biomass_carbon.research_predict \
 python -m pytest -q
 ```
 
-This replays eight prepared real-data examples; it does not train the model or download the full imagery dataset. Expected predictions are bundled in [example_expected_predictions.csv](europe/research/example_expected_predictions.csv). Preprocessing artifacts are local, project-generated files; load serialized artifacts only from a trusted checkout.
+This runs the saved model on eight real spots. The [expected output](europe/research/example_expected_predictions.csv)
+is in the repository. The model files are Python objects, so only load them from a copy you trust.
 
-For CPU-only PyTorch installation, use the appropriate official PyTorch package for your platform before installing the research extras. The tested research versions are in [frozen_selection.json](europe/research/results/frozen_selection.json); the original pilot environment is in [requirements-lock.txt](requirements-lock.txt).
+To train again you need about 6.9 GB of source images. The steps are in the
+[research report](europe/research/README.md#reproduce), and the data-cleaning and sampling tests are in
+[experiments/industry](experiments/industry/README.md).
 
-## Reproduce the experiments
+## Limits
 
-| Task | Instructions and evidence |
-|---|---|
-| Rebuild inputs, train and assess the hybrid | [Research reproduction guide](europe/research/README.md#reproduce) |
-| Inspect model selection and data roles | [Frozen plan](europe/research/results/plan.json), [selection](europe/research/results/frozen_selection.json) |
-| Reproduce metadata, correction and sampling experiments | [Industry experiment guide](experiments/industry/README.md) |
-| Audit reference quality and missing matches | [Metadata provenance](europe/industry/metadata_provenance.json) |
-| Inspect geographic-transfer pilot | [Pilot report](PILOT.md), [pilot results](results/RESULTS.md) |
+- **Dense forest is underestimated.** Do not use this for carbon accounting of a single forest.
+- **10 m pixels are not 10 m accuracy.** A GEDI spot is about 25 m wide.
+- **Carbon stock is not a carbon credit.** Carbon here is biomass times 0.47. Change over time, soil and roots are not covered.
+- **No field plots.** Independent plots or airborne laser data would be the next thing to add.
 
-Full image-cache reconstruction requires the pinned original HDF5 files, approximately 6.9 GB for training and validation combined. Large original imagery and generated image caches are not bundled. Compact derived tables, predictions, figures and the saved example are included.
+## More detail
 
-## Findings that constrain use
+- [Model and test report](europe/research/README.md) and [checks](europe/research/VALIDATION.md)
+- [Reference data, corrections and sampling](europe/industry/README.md)
+- [First version and the Nepal test](PILOT.md)
 
-1. **Dense forests remain difficult.** The selected model underestimates high biomass. None of the 14 Greek assessment references above 400 Mg/ha falls inside its nominal 90% adaptive interval. Aggregate coverage does not establish reliable local carbon accounting.
-2. **Data corrections require evidence.** Circular support, small positional offsets, repeated-reference weights and uncertainty/lag weights did not clearly improve spatial development error. The current model was retained rather than reporting a negligible change as progress.
-3. **Prediction support differs from image resolution.** A 10 m grid does not establish independent 10 m biomass accuracy. GEDI footprints are about 25 m, native band resolutions vary, and super-resolution is not an independent structural measurement.
-4. **Maps and inventories answer different questions.** A probability-sampling demonstration improved estimation precision for the existing record collection. It does not turn GEDI tracks into an area-representative forest inventory. Independent plots, suitable sampling weights and aligned airborne LiDAR are the next validation requirement.
-5. **Carbon stock is not a credit.** AGB × 0.47 is a conditional aboveground carbon-density conversion. This project does not establish stock change, soil/belowground carbon, additionality, leakage, permanence or verified credits.
+## Data and licence
 
-The [industry review](europe/industry/README.md) compares these limits with CEOS, FAO, PathFinder, JRC, GCOS and a Verra methodology, using linked primary sources. It makes no claim of operational certification or universal accuracy-standard compliance.
-
-## Repository map
-
-```text
-biomass_carbon/       Preparation, modelling, inference and statistical helpers
-tests/               Numerical, leakage, result-integrity and inference checks
-europe/research/     Current hybrid model, results, provenance and replay example
-europe/industry/     Metadata audit, correction experiments and inventory demonstration
-experiments/industry/ Reproduction scripts for the latest investigation
-results/             Original geographic-transfer pilot results
-PILOT.md             Earlier experiment documentation
-```
-
-## Data, attribution and license
-
-Original software is [MIT](LICENSE). AGBD source data, derived features, figures, predictions and data-derived trained artifacts retain **CC BY-NC 4.0** terms. The code license does not grant commercial rights to those materials. See [DATA_LICENSE.md](DATA_LICENSE.md).
+My code is [MIT](LICENSE). The AGBD data and everything made from it, including the trained models, are
+**CC BY-NC 4.0**, so not for commercial use. See [DATA_LICENSE.md](DATA_LICENSE.md).
 
 - Sialelli, G., Peters, T., Wegner, J. D. and Schindler, K. (2025). [AGBD: A Global-scale Biomass Dataset](https://doi.org/10.5194/isprs-annals-X-G-2025-829-2025). [AGBD-Lite](https://huggingface.co/datasets/prs-eth/AGBD-Lite), [AGBD_raw](https://huggingface.co/datasets/prs-eth/AGBD_raw).
-- [IPCC 2006 Guidelines, Volume 4, Chapter 4](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/4_Volume4/V4_04_Ch4_Forest_Land.pdf): carbon-density accounting context.
+- Carbon fraction: [IPCC 2006 Guidelines, Volume 4, Chapter 4](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/4_Volume4/V4_04_Ch4_Forest_Land.pdf).
 
-Related portfolio projects: [canopy-height estimation](https://github.com/Abbas47/forest-height-ml) and [Sentinel super-resolution benchmarking](https://github.com/Abbas47/sentinel-sr-benchmark). These address different targets; this biomass study does not claim to derive physical structure from generated image detail.
+Related: [forest height](https://github.com/Abbas47/forest-height-ml) and
+[super-resolution for tree maps](https://github.com/Abbas47/sentinel-sr-benchmark).

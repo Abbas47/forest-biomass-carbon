@@ -4,8 +4,6 @@ The [industry and data-quality follow-up](europe/industry/README.md) recovered m
 
 **Current v0.2 release:** [trained CNN–CatBoost hybrid and research report](europe/research/README.md). On a matched reserved spatial assessment, RMSE is 60.72 versus 66.55 Mg/ha for the prior configuration (8.8% lower). Adaptive intervals have 90.4% overall coverage. Dense-forest errors remain substantial, and the assessment rows were previously used for uncertainty calibration.
 
-**Additional reference review:** [CNN biomass repository audit](europe/CNN_REPOSITORY_REVIEW.md), including independently recalculated metrics from two saved prediction files.
-
 **New development experiment:** [Wider image context and forest type](europe/context/README.md) reduced four-fold country-balanced development RMSE from 73.87 to 70.67 Mg/ha. This is development evidence, not a new independent-test result.
 
 **European follow-up:** [Austria and Greece experiment](europe/README.md) now trains on expanded regional data and tests on 13,021 fresh observations. ExtraTrees reduces same-test RMSE from 80.46 to 72.97 Mg/ha (9.3%). Regional uncertainty remains wide; this is not an operational carbon-credit model. The original pilot below is preserved for comparison.
